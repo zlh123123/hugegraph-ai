@@ -65,7 +65,6 @@ header: # `header` section is configurations for source codes license header.
     - '**/*.conf'
     - '**/*.map'
     - 'dist/**/*'
-    - '**/*.md'
     - '**/logs/*.log'
     - '**/META-INF/**/*'
     - '**/target/*'

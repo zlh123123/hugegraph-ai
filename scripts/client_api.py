@@ -209,7 +209,9 @@ def main():
     algorithm_target = PACKAGE / "api/olap.py"
     target = PACKAGE / "api/rest.py"
     reference = ROOT / "hugegraph-python-client/API_COVERAGE.md"
-    table = "# REST coverage\n\nServer: `" + contract["server_ref"] + "`\n\n" + coverage_table(contract)
+    header = re.sub(r"^# ?", "", generated.split('"""', 1)[0], flags=re.MULTILINE).strip()
+    table = f"<!--\n{header}\n-->\n\n# REST coverage\n\nServer: `{contract['server_ref']}`\n\n"
+    table += coverage_table(contract)
     if args.write:
         target.write_text(generated)
         algorithm_target.write_text(algorithms)
